@@ -9,22 +9,22 @@ down:
 test:	cargo-test curl-test mcp-test mcp-client-test
 
 cargo-check:
-	-docker compose run --rm ridgewood_marketing_api cargo check 1> ridgewood_marketing_api-cargo-check.1 2> ridgewood_marketing_api-cargo-check.2
-	-docker compose run --rm ridgewood_web_api cargo check 1> ridgewood_web_api-cargo-check.1 2> ridgewood_web_api-cargo-check.2
-	-docker compose run --rm ridgewood_e2e_test cargo check 1> ridgewood_e2e_test-cargo-check.1 2> ridgewood_e2e_test-cargo-check.2
-	-docker compose run --rm ridgewood_mcp_client cargo check 1> ridgewood_mcp_client-cargo-check.1 2> ridgewood_mcp_client-cargo-check.2
+	docker compose run --rm ridgewood_marketing_api cargo check 1> ridgewood_marketing_api-cargo-check.1 2> ridgewood_marketing_api-cargo-check.2
+	docker compose run --rm ridgewood_web_api cargo check 1> ridgewood_web_api-cargo-check.1 2> ridgewood_web_api-cargo-check.2
+	docker compose run --rm ridgewood_e2e_test cargo check 1> ridgewood_e2e_test-cargo-check.1 2> ridgewood_e2e_test-cargo-check.2
+	docker compose run --rm ridgewood_mcp_client cargo check 1> ridgewood_mcp_client-cargo-check.1 2> ridgewood_mcp_client-cargo-check.2
 
 cargo-build:
-	docker compose run --rm ridgewood_marketing_api cargo build
-	docker compose run --rm ridgewood_web_api cargo build
-	docker compose run --rm ridgewood_e2e_test cargo build
-	docker compose run --rm ridgewood_mcp_client cargo build
+	docker compose run --rm ridgewood_marketing_api cargo build 1> ridgewood_marketing_api-cargo-build.1 2> ridgewood_marketing_api-cargo-build.2
+	docker compose run --rm ridgewood_web_api cargo build 1> ridgewood_web_api-cargo-build.1 2> ridgewood_web_api-cargo-build.2
+	docker compose run --rm ridgewood_e2e_test cargo build 1> ridgewood_e2e_test-cargo-build.1 2> ridgewood_e2e_test-cargo-build.2
+	docker compose run --rm ridgewood_mcp_client cargo build 1> ridgewood_mcp_client-cargo-build.1 2> ridgewood_mcp_client-cargo-build.2
 
 cargo-test:
-	docker compose run --rm ridgewood_marketing_api cargo test -- --no-capture
-	docker compose run --rm ridgewood_web_api cargo test -- --no-capture
-	docker compose run --rm ridgewood_e2e_test cargo test -- --no-capture
-	docker compose run --rm ridgewood_mcp_client cargo test -- --no-capture
+	docker compose run --rm ridgewood_marketing_api cargo test -- --no-capture 1> ridgewood_marketing_api-cargo-test.1 2> ridgewood_marketing_api-cargo-test.2
+	docker compose run --rm ridgewood_web_api cargo test -- --no-capture 1> ridgewood_web_api-cargo-test.1 2> ridgewood_web_api-cargo-test.2
+	docker compose run --rm ridgewood_e2e_test cargo test -- --no-capture 1> ridgewood_e2e_test-cargo-test.1 2> ridgewood_e2e_test-cargo-test.2
+	docker compose run --rm ridgewood_mcp_client cargo test -- --no-capture 1> ridgewood_mcp_client-cargo-test.1 2> ridgewood_mcp_client-cargo-test.2
 
 curl-test: 
 	curl -s http://localhost:3000/towns/ridgewood | jq .
