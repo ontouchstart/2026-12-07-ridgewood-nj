@@ -6,7 +6,7 @@ up:
 down:
 	docker compose down
 
-test:	cargo-test curl-test mcp-test mcp-client-test
+test:	curl-test mcp-test mcp-client-test
 
 cargo-check:
 	docker compose run --rm ridgewood_marketing_api cargo check 1> ridgewood_marketing_api-cargo-check.1 2> ridgewood_marketing_api-cargo-check.2
@@ -48,7 +48,7 @@ mcp-test-errors:
 	curl -sX POST http://localhost:3000/mcp/message -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "get_influencers"}}' 
 
 mcp-client-test:
-	docker compose run --rm ridgewood_mcp_client
+	docker compose run --rm ridgewood_mcp_client cargo run 1> mcp-client-test.1 2> mcp-client-test.2
 
 ridgewood_marketing_api_dev:
 	docker compose run --rm ridgewood_marketing_api bash

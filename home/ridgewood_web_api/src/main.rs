@@ -23,7 +23,7 @@ async fn main() {
         .allow_credentials(false)
         .max_age(std::time::Duration::from_secs(3600));
 
-    let config = StreamableHttpServerConfig::default().with_json_response(true);
+    let config = StreamableHttpServerConfig::default().with_json_response(true).with_allowed_hosts(["ridgewood_web_api"]);
     
     let mcp_service = StreamableHttpService::new(
         || Ok(Arc::new(mcp_tools::MarketingTools)),
