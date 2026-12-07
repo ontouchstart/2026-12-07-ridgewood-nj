@@ -22,8 +22,7 @@ async fn main() -> anyhow::Result<()> {
         .with_arguments(rmcp::object!({ "town_name": "Ridgewood" })))
         .await?;
 
-    println!("Result: {}", result);
+    println!("Result: {}", serde_json::to_string_pretty(&result)?);
 
     Ok(())
 }
-
