@@ -1,7 +1,7 @@
 use rmcp::model::CallToolRequestParams;
 use rmcp::transport::StreamableHttpClientTransport;
 use rmcp::ServiceExt;
-use rmcp::ClientConfig;
+use rmcp::model::ClientConfig;
 use std::env;
 
 #[tokio::main]
@@ -11,7 +11,7 @@ async fn main() -> anyhow::Result<()> {
     
     println!("Connecting to MCP Server at: {}", mcp_url);
     
-    let transport = StreamableHttpClientTransport::from_uri(&mcp_url);
+    let transport = StreamableHttpClientTransport::from_uri(mcp_url.as_str());
     let client = ClientConfig::default().serve(transport).await?;
 
     let tools = client.list_all_tools().await?;
@@ -26,3 +26,4 @@ async fn main() -> anyhow::Result<()> {
 
     Ok(())
 }
+
