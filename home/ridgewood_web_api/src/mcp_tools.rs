@@ -21,7 +21,7 @@ pub struct MarketingTools;
 #[tool_router(server_handler)]
 impl MarketingTools {
     #[tool(description = "Get general statistics, coordinates, and chamber of commerce info for a town.")]
-    pub async fn get_municipality_info(&self, Parameters(args): Parameters<TownArgs>) -> Result<CallToolResult, McpError> {
+    pub async fn get_municipality_info(&self, Parameters(_args): Parameters<TownArgs>) -> Result<CallToolResult, McpError> {
         let data = Municipality::get_ridgewood_data();
         Ok(CallToolResult::success(vec![
             rmcp::model::ContentBlock::text(serde_json::to_string(&data).unwrap_or_default())
@@ -29,7 +29,7 @@ impl MarketingTools {
     }
 
     #[tool(description = "Get a list of local influencers for a specific town.")]
-    pub async fn get_influencers(&self, Parameters(args): Parameters<TownArgs>) -> Result<CallToolResult, McpError> {
+    pub async fn get_influencers(&self, Parameters(_args): Parameters<TownArgs>) -> Result<CallToolResult, McpError> {
         let data = Municipality::get_ridgewood_data();
         Ok(CallToolResult::success(vec![
             rmcp::model::ContentBlock::text(serde_json::to_string(&data.community_influencers).unwrap_or_default())
@@ -37,7 +37,7 @@ impl MarketingTools {
     }
 
     #[tool(description = "Generate a structured marketing blueprint based on local demographics and influencer data.")]
-    pub async fn get_marketing_strategy(&self, Parameters(args): Parameters<TownArgs>) -> Result<CallToolResult, McpError> {
+    pub async fn get_marketing_strategy(&self, Parameters(_args): Parameters<TownArgs>) -> Result<CallToolResult, McpError> {
         let data = Municipality::get_ridgewood_data();
         let strategy = serde_json::json!({
             "strategy_name": "High-Value Local Engagement",

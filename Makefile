@@ -9,10 +9,10 @@ down:
 test:	cargo-test curl-test mcp-test mcp-client-test
 
 cargo-check:
-	-docker compose run --rm ridgewood_marketing_api cargo check
-	-docker compose run --rm ridgewood_web_api cargo check
-	-docker compose run --rm ridgewood_e2e_test cargo check
-	-docker compose run --rm ridgewood_mcp_client cargo check
+	-docker compose run --rm ridgewood_marketing_api cargo check 1> ridgewood_marketing_api-cargo-check.1 2> ridgewood_marketing_api-cargo-check.2
+	-docker compose run --rm ridgewood_web_api cargo check 1> ridgewood_web_api-cargo-check.1 2> ridgewood_web_api-cargo-check.2
+	-docker compose run --rm ridgewood_e2e_test cargo check 1> ridgewood_e2e_test-cargo-check.1 2> ridgewood_e2e_test-cargo-check.2
+	-docker compose run --rm ridgewood_mcp_client cargo check 1> ridgewood_mcp_client-cargo-check.1 2> ridgewood_mcp_client-cargo-check.2
 
 cargo-build:
 	docker compose run --rm ridgewood_marketing_api cargo build
