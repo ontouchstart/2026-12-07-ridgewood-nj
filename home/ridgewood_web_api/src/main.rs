@@ -1,9 +1,10 @@
-use axum::routing::{get};
+use axum::routing::get;
 use axum::Json;
 use std::net::SocketAddr;
-use tokio::signal;
 use ridgewood_marketing_api::Municipality;
-use tower_http::cors::{Any, CorsLayer}; 
+use tower_http::cors::{Any, CorsLayer};
+use tokio_util::sync::CancellationToken;
+use std::sync::Arc;
 
 mod mcp_tools;
 
@@ -12,10 +13,11 @@ use rmcp::{
         StreamableHttpService, StreamableHttpServerConfig, session::local::LocalSessionManager,
     },
 };
-use std::sync::Arc;
 
 #[tokio::main]
-async fn main() {
+async fn main() -> anyhow::Result<()> {
+    let ct = CancellationToken::new();
+
     let cors = CorsLayer::new()
         .allow_origin(Any)
         .allow_methods(Any)
@@ -23,7 +25,11 @@ async fn main() {
         .allow_credentials(false)
         .max_age(std::time::Duration::from_secs(3600));
 
-    let config = StreamableHttpServerConfig::default().with_json_response(true).with_allowed_hosts(["ridgewood_web_api"]);
+    let config = StreamableHttpServerConfig::default()
+        .with_cancellation_token(ct.child_token())
+        .with_legacy_session_mode(false)
+        .with_json_response(true)
+        .with_allowed_hosts(["localhost", "127.0.0.1", "ridgewood_web_api"]);
     
     let mcp_service = StreamableHttpService::new(
         || Ok(Arc::new(mcp_tools::MarketingTools)),
@@ -39,30 +45,18 @@ async fn main() {
     let addr = SocketAddr::from(([0, 0, 0, 0], 3000));
     println!("DEBUG: Starting MCP Server on http://{}", addr);
     
-    let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
+    let listener = tokio::net::TcpListener::bind(addr).await?;
+
     axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
-        .await
-        .unwrap();
+        .with_graceful_shutdown(async move {
+            tokio::signal::ctrl_c().await.unwrap();
+            ct.cancel();
+        })
+        .await?;
+
+    Ok(())
 }
 
 async fn get_ridgewood() -> Json<Municipality> {
     Json(Municipality::get_ridgewood_data())
-}
-
-async fn shutdown_signal() {
-    let ctrl_c = async { signal::ctrl_c().await.expect("failed to listen for event"); };
-    #[cfg(unix)]
-    let terminate = async {
-        signal::unix::signal(signal::unix::SignalKind::terminate())
-            .expect("failed to install signal handler")
-            .recv().await;
-    };
-    #[cfg(not(unix))]
-    let terminate = std::future::pending::<()>();
-
-    tokio::select! {
-        _ = ctrl_c => println!("\nDEBUG: Shutdown signal received (Ctrl+C)"),
-        _ = terminate => println!("\nDEBUG: Shutdown signal received (SIGTERM)"),
-    }
 }
