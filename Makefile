@@ -6,12 +6,25 @@ up:
 down:
 	docker compose down
 
-test:	unit-test curl-test mcp-test
+test:	cargo-test curl-test mcp-test mcp-client-test
 
-unit-test:
+cargo-check:
+	-docker compose run --rm ridgewood_marketing_api cargo check
+	-docker compose run --rm ridgewood_web_api cargo check
+	-docker compose run --rm ridgewood_e2e_test cargo check
+	-docker compose run --rm ridgewood_mcp_client cargo check
+
+cargo-build:
+	docker compose run --rm ridgewood_marketing_api cargo build
+	docker compose run --rm ridgewood_web_api cargo build
+	docker compose run --rm ridgewood_e2e_test cargo build
+	docker compose run --rm ridgewood_mcp_client cargo build
+
+cargo-test:
 	docker compose run --rm ridgewood_marketing_api cargo test -- --no-capture
 	docker compose run --rm ridgewood_web_api cargo test -- --no-capture
 	docker compose run --rm ridgewood_e2e_test cargo test -- --no-capture
+	docker compose run --rm ridgewood_mcp_client cargo test -- --no-capture
 
 curl-test: 
 	curl -s http://localhost:3000/towns/ridgewood | jq .
@@ -33,6 +46,9 @@ mcp-test-errors:
 	curl -sX POST http://localhost:3000/mcp/message -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "non_existent_tool", "arguments": {"town_name": "Ridgewood"}}}' 
 	@echo "Testing Error: Missing parameters:"
 	curl -sX POST http://localhost:3000/mcp/message -H "Content-Type: application/json" -d '{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "get_influencers"}}' 
+
+mcp-client-test:
+	docker compose run --rm ridgewood_mcp_client
 
 ridgewood_marketing_api_dev:
 	docker compose run --rm ridgewood_marketing_api bash

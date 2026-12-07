@@ -1,0 +1,11 @@
+[package]
+name = "ridgewood_mcp_client"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Added the "client" feature which is required for RoleClient and transport logic
+rmcp = { version = "3.12.1", features = ["client", "transport-streamable-http-client-reqwest"] }
+tokio = { version = "1.0", features = ["full"] }
+anyhow = "1.0"
+
