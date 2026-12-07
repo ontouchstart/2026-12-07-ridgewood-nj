@@ -2,7 +2,6 @@ use rmcp::{
     handler::server::wrapper::Parameters,
     tool,
     tool_router,
-    tool_handler,
     model::CallToolResult,
     ErrorData as McpError,
     schemars,

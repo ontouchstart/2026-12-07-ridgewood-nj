@@ -11,7 +11,6 @@ use rmcp::{
     transport::streamable_http_server::{
         StreamableHttpService, StreamableHttpServerConfig, session::local::LocalSessionManager,
     },
-    ServiceExt,
 };
 use std::sync::Arc;
 
@@ -26,7 +25,6 @@ async fn main() {
 
     let config = StreamableHttpServerConfig::default().with_json_response(true);
     
-    // MarketingTools now implements ServerHandler automatically via the tool_router macro
     let mcp_service = StreamableHttpService::new(
         || Ok(Arc::new(mcp_tools::MarketingTools)),
         LocalSessionManager::default().into(),
