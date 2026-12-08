@@ -76,10 +76,6 @@ Loaded text from '2026-12-07-ridgewood-nj/home/ridgewood_web_api/src/mcp_protoco
 > /read 2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/Cargo.toml        
 Loaded text from '2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/Cargo.toml'
 
-> /read 2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/src/lib.rError: file does not exist or cannot be opened: '2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/src/lib.r'
-
-> /read 2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/src/lib.rError: file does not exist or cannot be opened: '2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/src/lib.r'
-
 > /read 2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/src/lib.rs
 Loaded text from '2026-12-07-ridgewood-nj/home/ridgewood_e2e_test/src/lib.rs'
 
